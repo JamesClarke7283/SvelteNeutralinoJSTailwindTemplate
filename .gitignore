@@ -1,0 +1,28 @@
+# SvelteKit
+.svelte-kit
+node_modules
+/build
+/.vercel
+/.netlify
+/.svelte-kit
+/package
+.env
+.env.*
+!.env.example
+
+# NeutralinoJS
+bin/
+resources/
+neutralino.config.json.bak
+*.log
+neutralino-*.zip
+
+# Deno
+.deno
+deno.lock
+.deno/
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/

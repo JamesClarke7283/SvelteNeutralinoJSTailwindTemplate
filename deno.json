@@ -1,0 +1,56 @@
+{
+	"version": "0.0.1",
+	"name": "@svelteneutralino/template",
+	"exports": "./src/server/src/lib/index.ts",
+	"license": "MIT",
+	"nodeModulesDir": "auto",
+	"tasks": {
+		"start-server": "cd src/server && deno run -A --node-modules-dir=auto npm:vite dev",
+		"start-client": "cd src/client && deno run -A npm:@neutralinojs/neu run",
+		"build-app": "cd src/server && deno run -A --node-modules-dir=auto npm:vite build",
+		"sync-resources": "rm -rf src/client/resources/* && cp -r src/server/build/* src/client/resources/",
+		"build-prod": "deno task build-app && deno task sync-resources && cd src/client && deno run -A npm:@neutralinojs/neu build",
+		"start-prod": "cd src/client && deno run -A npm:@neutralinojs/neu run",
+		"dev:neutralino": "deno task start-server & deno task start-client",
+		"dev:server": "cd src/server && deno run -A --node-modules-dir=auto npm:vite dev --host",
+		"dev:client": "cd src/client && deno run -A npm:@neutralinojs/neu run",
+		"build:neutralino": "deno task build-app && deno task sync-resources && deno task build:client",
+		"build:server": "cd src/server && deno run -A --node-modules-dir=auto npm:vite build",
+		"build:client": "cd src/client && deno run -A npm:@neutralinojs/neu build",
+		"update:neutralino": "cd src/client && deno run -A npm:@neutralinojs/neu update",
+		"install": "cd src/server && deno run -A --node-modules-dir=auto npm:install",
+		"prepare": "cd src/server && deno run -A --node-modules-dir=auto npm:run prepare",
+		"dev": "cd src/server && deno run -A --node-modules-dir=auto npm:vite dev",
+		"build": "cd src/server && deno run -A --node-modules-dir=auto npm:vite build",
+		"preview": "cd src/server && deno run -A --node-modules-dir=auto npm:vite preview",
+		"check": "cd src/server && deno run -A --node-modules-dir=auto npm:run check",
+		"lint": "cd src/server && deno run -A --node-modules-dir=auto npm:run lint",
+		"format": "cd src/server && deno run -A --node-modules-dir=auto npm:run format"
+	},
+	"imports": {
+		"@neutralinojs/lib": "npm:@neutralinojs/lib@^6.5.0"
+	},
+	"compilerOptions": {
+		"strict": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"strictFunctionTypes": true,
+		"strictBindCallApply": true,
+		"strictPropertyInitialization": true,
+		"noImplicitThis": true,
+		"alwaysStrict": true
+	},
+	"fmt": {
+		"useTabs": true,
+		"lineWidth": 100,
+		"indentWidth": 4,
+		"semiColons": true,
+		"singleQuote": true,
+		"proseWrap": "preserve"
+	},
+	"lint": {
+		"rules": {
+			"tags": ["recommended"]
+		}
+	}
+}

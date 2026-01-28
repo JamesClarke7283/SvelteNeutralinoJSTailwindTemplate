@@ -1,0 +1,21 @@
+# NeutralinoJS binaries and build artifacts
+bin/
+resources/
+extensions/
+dist/
+*.log
+
+# NeutralinoJS specific
+neutralino.config.json.bak
+neutralino-*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
